@@ -1,0 +1,27 @@
+# Example deployment: build and publish the image, then replace the image reference.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: springboot-microservices
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: springboot-microservices
+  template:
+    metadata:
+      labels:
+        app: springboot-microservices
+    spec:
+      containers:
+        - name: app
+          image: springboot-microservices:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 1Gi
